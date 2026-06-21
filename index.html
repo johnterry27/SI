@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GymFit Expert System - CF Method</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card-bg: rgba(30, 41, 59, 0.7);
+        --primary: #22c55e;
+        --primary-glow: rgba(34, 197, 94, 0.3);
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --text: #f8fafc;
+        --text-muted: #94a3b8;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: radial-gradient(circle at top right, #1e293b, #020617);
+        color: var(--text);
+        display: flex;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+
+      .main-container {
+        width: 100%;
+        max-width: 550px;
+        background: var(--card-bg);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        padding: 40px 30px;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        height: fit-content;
+      }
+
+      h1 {
+        text-align: center;
+        color: var(--primary);
+        margin: 0 0 5px 0;
+        font-size: 2rem;
+        letter-spacing: -0.5px;
+      }
+
+      p.subtitle {
+        text-align: center;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin-bottom: 30px;
+      }
+
+      .input-group {
+        margin-bottom: 20px;
+      }
+
+      label.group-label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--text);
+      }
+
+      .input-wrapper {
+        position: relative;
+      }
+
+      .input-wrapper span {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.2rem;
+        opacity: 0.7;
+      }
+
+      input[type="number"] {
+        width: 100%;
+        padding: 14px 14px 14px 45px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(0, 0, 0, 0.2);
+        color: white;
+        font-family: inherit;
+        font-size: 1rem;
+        outline: none;
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+      }
+
+      input[type="number"]:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px var(--primary-glow);
+        background: rgba(0, 0, 0, 0.4);
+      }
+
+      /* --- MODERN CHIP BUTTONS UNTUK KELUHAN --- */
+      .checkbox-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 5px;
+      }
+
+      .hidden-checkbox {
+        display: none;
+      }
+
+      .chip {
+        padding: 10px 18px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 30px;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        user-select: none;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .chip:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--text);
+      }
+
+      .hidden-checkbox:checked + .chip {
+        background: rgba(34, 197, 94, 0.15);
+        border-color: var(--primary);
+        color: var(--primary);
+        font-weight: 500;
+        box-shadow: 0 4px 15px var(--primary-glow);
+        transform: translateY(-2px);
+      }
+
+      button.submit-btn {
+        width: 100%;
+        padding: 16px;
+        border-radius: 14px;
+        border: none;
+        background: var(--primary);
+        color: #020617;
+        font-weight: 600;
+        font-size: 1.05rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 15px;
+        font-family: inherit;
+      }
+
+      button.submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px var(--primary-glow);
+        background: #2ce06a;
+      }
+
+      /* --- RESULT SECTION --- */
+      .result-section {
+        display: none;
+        margin-top: 30px;
+        animation: slideUp 0.5s ease;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .bmi-card {
+        text-align: center;
+        margin-bottom: 25px;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.25);
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .bmi-card .score {
+        font-size: 2rem;
+        font-weight: 600;
+        color: var(--primary);
+        margin: 5px 0;
+      }
+      .bmi-card .label {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+      }
+
+      .section-title {
+        font-size: 1.1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 8px;
+        margin-top: 25px;
+        margin-bottom: 15px;
+      }
+
+      .card-item {
+        background: rgba(255, 255, 255, 0.03);
+        padding: 18px;
+        border-radius: 16px;
+        margin-bottom: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-left: 4px solid var(--primary);
+        transition: transform 0.2s;
+      }
+
+      .card-item:hover {
+        transform: translateX(5px);
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .card-item.danger {
+        border-left-color: var(--danger);
+        background: rgba(239, 68, 68, 0.05);
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+      .card-title {
+        font-weight: 600;
+        font-size: 1.05rem;
+      }
+      .card-match {
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 0.9rem;
+        background: rgba(34, 197, 94, 0.1);
+        padding: 4px 10px;
+        border-radius: 20px;
+      }
+
+      .confidence-bar {
+        height: 6px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 3px;
+        margin: 12px 0;
+        overflow: hidden;
+      }
+      .confidence-fill {
+        height: 100%;
+        background: var(--primary);
+        transition: width 1s ease-in-out;
+        border-radius: 3px;
+      }
+
+      .card-details p {
+        margin: 6px 0;
+        font-size: 0.85rem;
+        color: #cbd5e1;
+        line-height: 1.5;
+      }
+      .card-details strong {
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-container">
+      <h1>GymFit AI</h1>
+      <p class="subtitle">Sistem Pakar Berbasis Certainty Factor</p>
+
+      <div class="input-group">
+        <label class="group-label">Berat Badan (kg)</label>
+        <div class="input-wrapper">
+          <span>⚖️</span>
+          <input type="number" id="weight" placeholder="Contoh: 75" required />
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label class="group-label">Tinggi Badan (cm)</label>
+        <div class="input-wrapper">
+          <span>📏</span>
+          <input type="number" id="height" placeholder="Contoh: 175" required />
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label class="group-label">Riwayat Kondisi / Keluhan</label>
+        <div class="checkbox-group">
+          <input
+            type="checkbox"
+            id="lutut"
+            value="lutut"
+            class="keluhan hidden-checkbox"
+          />
+          <label for="lutut" class="chip">🦵 Nyeri Lutut</label>
+
+          <input
+            type="checkbox"
+            id="punggung"
+            value="punggung"
+            class="keluhan hidden-checkbox"
+          />
+          <label for="punggung" class="chip">🦴 Nyeri Punggung</label>
+
+          <input
+            type="checkbox"
+            id="bahu"
+            value="bahu"
+            class="keluhan hidden-checkbox"
+          />
+          <label for="bahu" class="chip">💪 Nyeri Bahu</label>
+
+          <input
+            type="checkbox"
+            id="kardiovaskular"
+            value="kardiovaskular"
+            class="keluhan hidden-checkbox"
+          />
+          <label for="kardiovaskular" class="chip">🫀 Sesak Napas</label>
+        </div>
+      </div>
+
+      <button class="submit-btn" onclick="calculate()">
+        Proses Rekomendasi
+      </button>
+
+      <div class="result-section" id="results">
+        <div class="bmi-card" id="bmiInfo"></div>
+
+        <h3 class="section-title" style="color: var(--primary)">
+          ✅ Rekomendasi Alat
+        </h3>
+        <div id="recList"></div>
+
+        <h3
+          class="section-title"
+          style="color: var(--danger); margin-top: 30px"
+        >
+          🚫 Hindari Alat Ini
+        </h3>
+        <div id="avoidList"></div>
+      </div>
+    </div>
+
+    <script>
+      // Knowledge Base Pakar (Rules & Evidence) - TETAP SAMA
+      const expertKnowledge = [
+        {
+          name: "Treadmill",
+          base_cf: 0.6,
+          rules: [
+            { condition: "kategori_obese", cf_modifier: -0.4 },
+            { condition: "lutut", cf_modifier: -0.9 },
+            { condition: "kardiovaskular", cf_modifier: -0.6 },
+          ],
+          tips: "Mulai dengan jalan santai (Speed 3-5). Hindari berlari jika pemula.",
+          posture:
+            "Pandangan lurus ke depan, jangan berpegangan pada handle terus menerus.",
+        },
+        {
+          name: "Sepeda Statis",
+          base_cf: 0.8,
+          rules: [
+            { condition: "kategori_obese", cf_modifier: 0.4 },
+            { condition: "lutut", cf_modifier: 0.3 },
+          ],
+          tips: "Setel ketinggian sadel sejajar dengan tulang pinggul Anda.",
+          posture:
+            "Lutut sedikit ditekuk di titik kayuhan terendah (tidak terkunci lurus).",
+        },
+        {
+          name: "Leg Press Machine",
+          base_cf: 0.7,
+          rules: [
+            { condition: "lutut", cf_modifier: -0.85 },
+            { condition: "punggung", cf_modifier: 0.4 },
+          ],
+          tips: "Gunakan beban kosong dahulu. Target: 3 set x 10 repetisi.",
+          posture:
+            "Punggung rata di sandaran. JANGAN MENGUNCI LUTUT saat posisi terdorong penuh!",
+        },
+        {
+          name: "Lat Pulldown",
+          base_cf: 0.85,
+          rules: [
+            { condition: "bahu", cf_modifier: -0.6 },
+            { condition: "punggung", cf_modifier: 0.2 },
+          ],
+          tips: "Gunakan beban ringan (10-15kg). Tarik palang ke arah dada atas, bukan ke belakang leher.",
+          posture: "Dada membusung, bahu ditarik ke bawah dan belakang.",
+        },
+        {
+          name: "Chest Press Machine",
+          base_cf: 0.8,
+          rules: [{ condition: "bahu", cf_modifier: -0.8 }],
+          tips: "Dorong tuas sampai lengan hampir lurus. Tahan 1 detik, kembalikan perlahan.",
+          posture:
+            "Posisi siku sedikit di bawah garis bahu (sudut 45 derajat).",
+        },
+      ];
+
+      // Rumus Kombinasi Certainty Factor
+      function combineCF(cf1, cf2) {
+        if (cf1 >= 0 && cf2 >= 0) return cf1 + cf2 * (1 - cf1);
+        if (cf1 < 0 && cf2 < 0) return cf1 + cf2 * (1 + cf1);
+        return (cf1 + cf2) / (1 - Math.min(Math.abs(cf1), Math.abs(cf2)));
+      }
+
+      function calculate() {
+        const w = parseFloat(document.getElementById("weight").value);
+        const h = parseFloat(document.getElementById("height").value) / 100;
+
+        if (!w || !h) {
+          alert("Harap masukkan berat dan tinggi badan dengan benar.");
+          return;
+        }
+
+        // Kategori Profil Fisik (IMT/BMI)
+        const bmi = (w / (h * h)).toFixed(1);
+        let bmiCategory = "";
+        let bmiConditionTag = "";
+        let catColor = "var(--primary)";
+
+        if (bmi < 18.5) {
+          bmiCategory = "Underweight";
+          bmiConditionTag = "kategori_underweight";
+          catColor = "var(--warning)";
+        } else if (bmi >= 18.5 && bmi <= 24.9) {
+          bmiCategory = "Normal";
+          bmiConditionTag = "kategori_normal";
+        } else if (bmi >= 25 && bmi <= 29.9) {
+          bmiCategory = "Overweight";
+          bmiConditionTag = "kategori_overweight";
+          catColor = "var(--warning)";
+        } else {
+          bmiCategory = "Obese (Obesitas)";
+          bmiConditionTag = "kategori_obese";
+          catColor = "var(--danger)";
+        }
+
+        // Ambil input keluhan user
+        const keluhanCheckboxes = document.querySelectorAll(".keluhan:checked");
+        const userConditions = Array.from(keluhanCheckboxes).map(
+          (cb) => cb.value,
+        );
+        userConditions.push(bmiConditionTag);
+
+        // Inferensi CF
+        let recommended = [];
+        let avoided = [];
+
+        expertKnowledge.forEach((tool) => {
+          let current_cf = tool.base_cf;
+          tool.rules.forEach((rule) => {
+            if (userConditions.includes(rule.condition)) {
+              current_cf = combineCF(current_cf, rule.cf_modifier);
+            }
+          });
+
+          if (current_cf >= 0.2)
+            recommended.push({ ...tool, final_cf: current_cf });
+          else if (current_cf < 0)
+            avoided.push({ ...tool, final_cf: current_cf });
+        });
+
+        // Urutkan (Descending)
+        recommended.sort((a, b) => b.final_cf - a.final_cf);
+
+        // Render Output
+        document.getElementById("bmiInfo").innerHTML = `
+                <div class="label">Indeks Massa Tubuh Anda</div>
+                <div class="score">${bmi}</div>
+                <div style="color:${catColor}; font-weight:500; font-size:0.95rem;">${bmiCategory}</div>
+            `;
+
+        let recHtml = "";
+        if (recommended.length === 0) {
+          recHtml =
+            "<p style='color:var(--text-muted); font-size:0.9rem;'>Tidak ada alat yang sepenuhnya aman dengan kondisi Anda. Silakan konsultasi dengan pakar langsung.</p>";
+        } else {
+          recommended.forEach((tool) => {
+            const percentage = Math.round(tool.final_cf * 100);
+            recHtml += `
+                        <div class="card-item">
+                            <div class="card-header">
+                                <div class="card-title">${tool.name}</div>
+                                <div class="card-match">${percentage}% Cocok</div>
+                            </div>
+                            <div class="confidence-bar"><div class="confidence-fill" style="width: ${percentage}%"></div></div>
+                            <div class="card-details">
+                                <p>🎯 <strong>Panduan:</strong> ${tool.tips}</p>
+                                <p>🧍 <strong>Postur:</strong> ${tool.posture}</p>
+                            </div>
+                        </div>`;
+          });
+        }
+        document.getElementById("recList").innerHTML = recHtml;
+
+        let avoidHtml = "";
+        if (avoided.length === 0) {
+          avoidHtml =
+            "<p style='color:var(--text-muted); font-size:0.9rem;'>Tidak ada alat pantangan khusus terdeteksi.</p>";
+        } else {
+          avoided.forEach((tool) => {
+            const riskPercentage = Math.abs(Math.round(tool.final_cf * 100));
+            avoidHtml += `
+                        <div class="card-item danger">
+                            <div class="card-title" style="color:var(--danger); margin-bottom:5px;">${tool.name}</div>
+                            <div class="card-details">
+                                <p style="color:#fca5a5;">⚠️ <strong>Dilarang!</strong> Memiliki risiko cedera tinggi (${riskPercentage}%) berdasarkan profil fisik & keluhan Anda.</p>
+                            </div>
+                        </div>`;
+          });
+        }
+        document.getElementById("avoidList").innerHTML = avoidHtml;
+
+        document.getElementById("results").style.display = "block";
+        document
+          .getElementById("results")
+          .scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    </script>
+  </body>
+</html>
